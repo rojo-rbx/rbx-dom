@@ -1,0 +1,222 @@
+# Each {X}Override property is saved under a hidden {X}OverrideStorage property.
+Change:
+  AvatarAccessoryRules:
+    HairAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: HairAccessoryOverrideStorage
+    HairAccessoryOverrideStorage:
+      AliasFor: HairAccessoryOverride
+    HeadAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: HeadAccessoryOverrideStorage
+    HeadAccessoryOverrideStorage:
+      AliasFor: HeadAccessoryOverride
+    FaceAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: FaceAccessoryOverrideStorage
+    FaceAccessoryOverrideStorage:
+      AliasFor: FaceAccessoryOverride
+    NeckAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: NeckAccessoryOverrideStorage
+    NeckAccessoryOverrideStorage:
+      AliasFor: NeckAccessoryOverride
+    ShoulderAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ShoulderAccessoryOverrideStorage
+    ShoulderAccessoryOverrideStorage:
+      AliasFor: ShoulderAccessoryOverride
+    FrontAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: FrontAccessoryOverrideStorage
+    FrontAccessoryOverrideStorage:
+      AliasFor: FrontAccessoryOverride
+    BackAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: BackAccessoryOverrideStorage
+    BackAccessoryOverrideStorage:
+      AliasFor: BackAccessoryOverride
+    WaistAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: WaistAccessoryOverrideStorage
+    WaistAccessoryOverrideStorage:
+      AliasFor: WaistAccessoryOverride
+  AvatarAnimationRules:
+    RunAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: RunAnimationOverrideStorage
+    RunAnimationOverrideStorage:
+      AliasFor: RunAnimationOverride
+    WalkAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: WalkAnimationOverrideStorage
+    WalkAnimationOverrideStorage:
+      AliasFor: WalkAnimationOverride
+    FallAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: FallAnimationOverrideStorage
+    FallAnimationOverrideStorage:
+      AliasFor: FallAnimationOverride
+    JumpAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: JumpAnimationOverrideStorage
+    JumpAnimationOverrideStorage:
+      AliasFor: JumpAnimationOverride
+    IdleAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: IdleAnimationOverrideStorage
+    IdleAnimationOverrideStorage:
+      AliasFor: IdleAnimationOverride
+    IdleAltAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: IdleAltAnimationOverrideStorage
+    IdleAltAnimationOverrideStorage:
+      AliasFor: IdleAltAnimationOverride
+    SwimAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: SwimAnimationOverrideStorage
+    SwimAnimationOverrideStorage:
+      AliasFor: SwimAnimationOverride
+    SwimIdleAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: SwimIdleAnimationOverrideStorage
+    SwimIdleAnimationOverrideStorage:
+      AliasFor: SwimIdleAnimationOverride
+    ClimbAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ClimbAnimationOverrideStorage
+    ClimbAnimationOverrideStorage:
+      AliasFor: ClimbAnimationOverride
+    MoodAnimationOverride:
+      Serialization:
+        Type: SerializesAs
+        As: MoodAnimationOverrideStorage
+    MoodAnimationOverrideStorage:
+      AliasFor: MoodAnimationOverride
+  AvatarBodyRules:
+    HeadOverride:
+      Serialization:
+        Type: SerializesAs
+        As: HeadOverrideStorage
+    HeadOverrideStorage:
+      AliasFor: HeadOverride
+    TorsoOverride:
+      Serialization:
+        Type: SerializesAs
+        As: TorsoOverrideStorage
+    TorsoOverrideStorage:
+      AliasFor: TorsoOverride
+    LeftArmOverride:
+      Serialization:
+        Type: SerializesAs
+        As: LeftArmOverrideStorage
+    LeftArmOverrideStorage:
+      AliasFor: LeftArmOverride
+    RightArmOverride:
+      Serialization:
+        Type: SerializesAs
+        As: RightArmOverrideStorage
+    RightArmOverrideStorage:
+      AliasFor: RightArmOverride
+    LeftLegOverride:
+      Serialization:
+        Type: SerializesAs
+        As: LeftLegOverrideStorage
+    LeftLegOverrideStorage:
+      AliasFor: LeftLegOverride
+    RightLegOverride:
+      Serialization:
+        Type: SerializesAs
+        As: RightLegOverrideStorage
+    RightLegOverrideStorage:
+      AliasFor: RightLegOverride
+  AvatarClothingRules:
+    TShirtAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: TShirtAccessoryOverrideStorage
+    TShirtAccessoryOverrideStorage:
+      AliasFor: TShirtAccessoryOverride
+    ShirtAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ShirtAccessoryOverrideStorage
+    ShirtAccessoryOverrideStorage:
+      AliasFor: ShirtAccessoryOverride
+    JacketAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: JacketAccessoryOverrideStorage
+    JacketAccessoryOverrideStorage:
+      AliasFor: JacketAccessoryOverride
+    SweaterAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: SweaterAccessoryOverrideStorage
+    SweaterAccessoryOverrideStorage:
+      AliasFor: SweaterAccessoryOverride
+    PantsAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: PantsAccessoryOverrideStorage
+    PantsAccessoryOverrideStorage:
+      AliasFor: PantsAccessoryOverride
+    ShortsAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ShortsAccessoryOverrideStorage
+    ShortsAccessoryOverrideStorage:
+      AliasFor: ShortsAccessoryOverride
+    DressSkirtAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: DressSkirtAccessoryOverrideStorage
+    DressSkirtAccessoryOverrideStorage:
+      AliasFor: DressSkirtAccessoryOverride
+    LeftShoeAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: LeftShoeAccessoryOverrideStorage
+    LeftShoeAccessoryOverrideStorage:
+      AliasFor: LeftShoeAccessoryOverride
+    RightShoeAccessoryOverride:
+      Serialization:
+        Type: SerializesAs
+        As: RightShoeAccessoryOverrideStorage
+    RightShoeAccessoryOverrideStorage:
+      AliasFor: RightShoeAccessoryOverride
+    ClassicShirtOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ClassicShirtOverrideStorage
+    ClassicShirtOverrideStorage:
+      AliasFor: ClassicShirtOverride
+    ClassicTShirtOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ClassicTShirtOverrideStorage
+    ClassicTShirtOverrideStorage:
+      AliasFor: ClassicTShirtOverride
+    ClassicPantsOverride:
+      Serialization:
+        Type: SerializesAs
+        As: ClassicPantsOverrideStorage
+    ClassicPantsOverrideStorage:
+      AliasFor: ClassicPantsOverride
