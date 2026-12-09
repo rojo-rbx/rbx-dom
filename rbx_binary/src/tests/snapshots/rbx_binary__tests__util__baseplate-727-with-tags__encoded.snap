@@ -1665,12 +1665,6 @@ chunks:
         - "00000000000000000000000000000000"
   - Prop:
       type_id: 49
-      prop_name: HitAndTouchDetectionMode
-      prop_type: Enum
-      values:
-        - 0
-  - Prop:
-      type_id: 49
       prop_name: LegacyCollisionMode
       prop_type: Enum
       values:
