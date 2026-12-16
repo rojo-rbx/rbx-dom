@@ -1,7 +1,7 @@
 # rbx\_reflection_database Changelog
 
-## Unreleased
-* Updated to Roblox version 750
+## 3.0.2+roblox-751 (2026-12-15)
+* Updated to Roblox version 751
 * Added `Terrain.VoxelGridAssetContentMap`, which stores the voxels of places using Expanded Terrain, as an `AssetContentMap` property. ([#610])
 * Aliased the 36 `{X}Override` properties of `AvatarAccessoryRules`, `AvatarAnimationRules`, `AvatarBodyRules`, and `AvatarClothingRules` to their `{X}OverrideStorage` properties, which Roblox saves them as (for example, `AvatarBodyRules.HeadOverride` to `AvatarBodyRules.HeadOverrideStorage`). ([#679])
 
