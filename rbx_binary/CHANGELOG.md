@@ -1,9 +1,11 @@
 # rbx_binary Changelog
 
-## Unreleased
+# 3.1.0 (2026-12-15)
 * Implement support for serializing and deserializing the `AssetContentMap` type, used by `Terrain.VoxelGridAssetContentMap` to store Expanded Terrain voxels. ([#610])
+* Upgraded to `rbx_reflection_database` v3.0.2, which aliases the `{X}Override` properties of `AvatarAccessoryRules`, `AvatarAnimationRules`, `AvatarBodyRules`, and `AvatarClothingRules` to their `{X}OverrideStorage` properties. These properties are now serialized under their `{X}OverrideStorage` names, which is how Roblox saves them. ([#679])
 
 [#610]: https://github.com/rojo-rbx/rbx-dom/issues/610
+[#679]: https://github.com/rojo-rbx/rbx-dom/pull/679
 
 # 3.0.1 (2026-10-01)
 * Changed serializer to always write a length for empty `PropertiesSerialize` values, which Roblox requires. ([#639])
