@@ -848,7 +848,7 @@ chunks:
         - ""
   - Prop:
       type_id: 48
-      prop_name: BackAccessoryOverride
+      prop_name: BackAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -980,25 +980,25 @@ chunks:
         - true
   - Prop:
       type_id: 48
-      prop_name: FaceAccessoryOverride
+      prop_name: FaceAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 48
-      prop_name: FrontAccessoryOverride
+      prop_name: FrontAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 48
-      prop_name: HairAccessoryOverride
+      prop_name: HairAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 48
-      prop_name: HeadAccessoryOverride
+      prop_name: HeadAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1030,7 +1030,7 @@ chunks:
         - AvatarAccessoryRules
   - Prop:
       type_id: 48
-      prop_name: NeckAccessoryOverride
+      prop_name: NeckAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1048,7 +1048,7 @@ chunks:
         - ""
   - Prop:
       type_id: 48
-      prop_name: ShoulderAccessoryOverride
+      prop_name: ShoulderAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1072,7 +1072,7 @@ chunks:
         - 7a260df4977457cf0af68fc500000ea5
   - Prop:
       type_id: 48
-      prop_name: WaistAccessoryOverride
+      prop_name: WaistAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1102,7 +1102,7 @@ chunks:
         - 0
   - Prop:
       type_id: 47
-      prop_name: ClimbAnimationOverride
+      prop_name: ClimbAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1228,7 +1228,7 @@ chunks:
         - 0
   - Prop:
       type_id: 47
-      prop_name: FallAnimationOverride
+      prop_name: FallAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1240,25 +1240,25 @@ chunks:
         - "00000000000000000000000000000000"
   - Prop:
       type_id: 47
-      prop_name: IdleAltAnimationOverride
+      prop_name: IdleAltAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 47
-      prop_name: IdleAnimationOverride
+      prop_name: IdleAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 47
-      prop_name: JumpAnimationOverride
+      prop_name: JumpAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 47
-      prop_name: MoodAnimationOverride
+      prop_name: MoodAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1270,7 +1270,7 @@ chunks:
         - AvatarAnimationRules
   - Prop:
       type_id: 47
-      prop_name: RunAnimationOverride
+      prop_name: RunAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1294,13 +1294,13 @@ chunks:
         - -1
   - Prop:
       type_id: 47
-      prop_name: SwimAnimationOverride
+      prop_name: SwimAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 47
-      prop_name: SwimIdleAnimationOverride
+      prop_name: SwimIdleAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1318,7 +1318,7 @@ chunks:
         - 7a260df4977457cf0af68fc500000ea4
   - Prop:
       type_id: 47
-      prop_name: WalkAnimationOverride
+      prop_name: WalkAnimationOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1570,7 +1570,7 @@ chunks:
           - 5.5
   - Prop:
       type_id: 45
-      prop_name: HeadOverride
+      prop_name: HeadOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1588,13 +1588,13 @@ chunks:
         - true
   - Prop:
       type_id: 45
-      prop_name: LeftArmOverride
+      prop_name: LeftArmOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 45
-      prop_name: LeftLegOverride
+      prop_name: LeftLegOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1606,13 +1606,13 @@ chunks:
         - AvatarBodyRules
   - Prop:
       type_id: 45
-      prop_name: RightArmOverride
+      prop_name: RightArmOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 45
-      prop_name: RightLegOverride
+      prop_name: RightLegOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1648,7 +1648,7 @@ chunks:
         - ""
   - Prop:
       type_id: 45
-      prop_name: TorsoOverride
+      prop_name: TorsoOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1672,19 +1672,19 @@ chunks:
         - 0
   - Prop:
       type_id: 49
-      prop_name: ClassicPantsOverride
+      prop_name: ClassicPantsOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: ClassicShirtOverride
+      prop_name: ClassicShirtOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: ClassicTShirtOverride
+      prop_name: ClassicTShirtOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1846,7 +1846,7 @@ chunks:
         - 0
   - Prop:
       type_id: 49
-      prop_name: DressSkirtAccessoryOverride
+      prop_name: DressSkirtAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1858,13 +1858,13 @@ chunks:
         - "00000000000000000000000000000000"
   - Prop:
       type_id: 49
-      prop_name: JacketAccessoryOverride
+      prop_name: JacketAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: LeftShoeAccessoryOverride
+      prop_name: LeftShoeAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1884,13 +1884,13 @@ chunks:
         - AvatarClothingRules
   - Prop:
       type_id: 49
-      prop_name: PantsAccessoryOverride
+      prop_name: PantsAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: RightShoeAccessoryOverride
+      prop_name: RightShoeAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1908,13 +1908,13 @@ chunks:
         - ""
   - Prop:
       type_id: 49
-      prop_name: ShirtAccessoryOverride
+      prop_name: ShirtAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: ShortsAccessoryOverride
+      prop_name: ShortsAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1926,13 +1926,13 @@ chunks:
         - -1
   - Prop:
       type_id: 49
-      prop_name: SweaterAccessoryOverride
+      prop_name: SweaterAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
   - Prop:
       type_id: 49
-      prop_name: TShirtAccessoryOverride
+      prop_name: TShirtAccessoryOverrideStorage
       prop_type: Int64
       values:
         - 0
@@ -1978,12 +1978,6 @@ chunks:
       prop_type: UniqueId
       values:
         - "00000000000000000000000000000000"
-  - Prop:
-      type_id: 46
-      prop_name: HitAndTouchDetectionMode
-      prop_type: Enum
-      values:
-        - 0
   - Prop:
       type_id: 46
       prop_name: LegacyCollisionMode

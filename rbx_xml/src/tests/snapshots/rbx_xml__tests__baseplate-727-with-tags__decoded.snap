@@ -48,8 +48,6 @@ expression: "DomViewer::new().view_children(&decoded)"
       UniqueId: "00000000000000000000000000000000"
     IKControlConstraintSupport:
       Enum: 0
-    ImprovedAnimationConstraint:
-      Enum: 0
     ImprovedPhysicsReplication:
       Enum: 0
     LayeredClothingCacheOptimizations:
@@ -102,14 +100,10 @@ expression: "DomViewer::new().view_children(&decoded)"
       Enum: 0
     PlayerScriptsUseInputActionSystem:
       Enum: 0
-    PrimalPhysicsSolver:
-      Enum: 0
     PrimaryPart: "null"
     RejectCharacterDeletions:
       Enum: 0
     RenderingCacheOptimizations:
-      Enum: 0
-    ReplicateInstanceDestroySetting:
       Enum: 0
     Retargeting:
       Enum: 0
@@ -2717,8 +2711,6 @@ expression: "DomViewer::new().view_children(&decoded)"
               Enum: 0
             HistoryId:
               UniqueId: "00000000000000000000000000000000"
-            HitAndTouchDetectionMode:
-              Enum: 0
             LegacyCollisionMode:
               Enum: 1
             Sandboxed:

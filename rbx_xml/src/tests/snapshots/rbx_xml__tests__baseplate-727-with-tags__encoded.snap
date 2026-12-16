@@ -30,7 +30,6 @@ expression: encoded_text
       <float name="Gravity">196.2</float>
       <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
       <token name="IKControlConstraintSupport">0</token>
-      <token name="ImprovedAnimationConstraint">0</token>
       <token name="ImprovedPhysicsReplication">0</token>
       <token name="LayeredClothingCacheOptimizations">0</token>
       <token name="LevelOfDetail">0</token>
@@ -65,11 +64,9 @@ expression: encoded_text
       <token name="PhysicsSteppingMethod">0</token>
       <token name="PlayerCharacterDestroyBehavior">0</token>
       <token name="PlayerScriptsUseInputActionSystem">0</token>
-      <token name="PrimalPhysicsSolver">0</token>
       <Ref name="PrimaryPart">null</Ref>
       <token name="RejectCharacterDeletions">0</token>
       <token name="RenderingCacheOptimizations">0</token>
-      <token name="ReplicateInstanceDestroySetting">0</token>
       <token name="Retargeting">0</token>
       <bool name="DefinesCapabilities">false</bool>
       <token name="SandboxedInstanceMode">0</token>
@@ -1737,7 +1734,6 @@ expression: encoded_text
           <SecurityCapabilities name="Capabilities">0</SecurityCapabilities>
           <token name="CollisionMode">0</token>
           <UniqueId name="HistoryId">00000000000000000000000000000000</UniqueId>
-          <token name="HitAndTouchDetectionMode">0</token>
           <token name="LegacyCollisionMode">1</token>
           <bool name="DefinesCapabilities">false</bool>
           <Vector3 name="SingleColliderSize">

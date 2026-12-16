@@ -2740,8 +2740,6 @@ expression: decoded_viewed
               Enum: 0
             HistoryId:
               UniqueId: "00000000000000000000000000000000"
-            HitAndTouchDetectionMode:
-              Enum: 0
             LegacyCollisionMode:
               Enum: 1
             Sandboxed:
