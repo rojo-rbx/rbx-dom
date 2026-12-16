@@ -1,9 +1,9 @@
 {
   "Version": [
     0,
-    750,
-    603,
-    7501994
+    751,
+    0,
+    7511587
   ],
   "Classes": {
     "Accessory": {
@@ -1827,6 +1827,50 @@
         }
       }
     },
+    "AnimationBinding": {
+      "Name": "AnimationBinding",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {
+        "SlotName": {
+          "Name": "SlotName",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Target": {
+          "Name": "Target",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Ref"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
     "AnimationClip": {
       "Name": "AnimationClip",
       "Tags": [
@@ -3585,6 +3629,7 @@
             "Value": "CFrame"
           },
           "Tags": [
+            "NotBrowsable",
             "NotReplicated",
             "ReadOnly"
           ],
@@ -3601,6 +3646,7 @@
             "Value": "Float32"
           },
           "Tags": [
+            "NotBrowsable",
             "NotReplicated",
             "ReadOnly"
           ],
@@ -9151,6 +9197,27 @@
           }
         }
       },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "AuthService": {
+      "Name": "AuthService",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated",
+        "Service"
+      ],
+      "Superclass": "Instance",
+      "Properties": {},
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
@@ -18115,7 +18182,56 @@
         "Service"
       ],
       "Superclass": "Instance",
-      "Properties": {},
+      "Properties": {
+        "MergeIndex": {
+          "Name": "MergeIndex",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "BinaryString"
+          },
+          "Tags": [
+            "Hidden",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "MergeProtocolVersion": {
+          "Name": "MergeProtocolVersion",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [
+            "Hidden"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "MergeSessionBlob": {
+          "Name": "MergeSessionBlob",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "BinaryString"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
@@ -23204,7 +23320,9 @@
     },
     "ControlState": {
       "Name": "ControlState",
-      "Tags": [],
+      "Tags": [
+        "NotBrowsable"
+      ],
       "Superclass": "Instance",
       "Properties": {
         "Owner": {
@@ -31022,6 +31140,22 @@
       ],
       "Superclass": "Instance",
       "Properties": {
+        "AnimatedImageLabelSelectionEnabled": {
+          "Name": "AnimatedImageLabelSelectionEnabled",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "HiddenSelectionEnabled": {
           "Name": "HiddenSelectionEnabled",
           "Scriptability": "None",
@@ -50251,6 +50385,23 @@
             }
           }
         },
+        "ScriptFlags": {
+          "Name": "ScriptFlags",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "ScriptGuid": {
           "Name": "ScriptGuid",
           "Scriptability": "None",
@@ -54968,7 +55119,105 @@
       "Name": "NavigationGenerator",
       "Tags": [],
       "Superclass": "Instance",
-      "Properties": {},
+      "Properties": {
+        "CFrame": {
+          "Name": "CFrame",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "CFrame"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Enabled": {
+          "Name": "Enabled",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "GenerationScope": {
+          "Name": "GenerationScope",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Enum": "NavigationGenerationScope"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Position": {
+          "Name": "Position",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Vector3"
+          },
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "Radius": {
+          "Name": "Radius",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "WorldCFrame": {
+          "Name": "WorldCFrame",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "CFrame"
+          },
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "WorldPosition": {
+          "Name": "WorldPosition",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Vector3"
+          },
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        }
+      },
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
@@ -54976,11 +55225,46 @@
         "Attributes": {
           "Attributes": {}
         },
+        "CFrame": {
+          "CFrame": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "orientation": [
+              [
+                1.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                1.0
+              ]
+            ]
+          }
+        },
         "Capabilities": {
           "SecurityCapabilities": 0
         },
+        "Enabled": {
+          "Bool": true
+        },
+        "GenerationScope": {
+          "Enum": 0
+        },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "Radius": {
+          "Int32": 200
         },
         "Sandboxed": {
           "Bool": false
@@ -55003,8 +55287,196 @@
       "Name": "NavigationLink",
       "Tags": [],
       "Superclass": "Instance",
-      "Properties": {},
+      "Properties": {
+        "Bidirectional": {
+          "Name": "Bidirectional",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "EndAttachment": {
+          "Name": "EndAttachment",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Ref"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Label": {
+          "Name": "Label",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "StartAttachment": {
+          "Name": "StartAttachment",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Ref"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "TraversalType": {
+          "Name": "TraversalType",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
       "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Bidirectional": {
+          "Bool": true
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Label": {
+          "String": "Jump"
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "TraversalType": {
+          "String": "Jump"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationMeshConfiguration": {
+      "Name": "NavigationMeshConfiguration",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {
+        "AgentHeight": {
+          "Name": "AgentHeight",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "AgentMaxSlopeAngle": {
+          "Name": "AgentMaxSlopeAngle",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "AgentMaxStepHeight": {
+          "Name": "AgentMaxStepHeight",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "AgentRadius": {
+          "Name": "AgentRadius",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "SupportedMaterials": {
+          "Name": "SupportedMaterials",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "AgentHeight": {
+          "Float32": 5.0
+        },
+        "AgentMaxSlopeAngle": {
+          "Float32": 45.5
+        },
+        "AgentMaxStepHeight": {
+          "Float32": 2.0
+        },
+        "AgentRadius": {
+          "Float32": 1.5
+        },
         "Archivable": {
           "Bool": true
         },
@@ -55016,6 +55488,93 @@
         },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "SupportedMaterials": {
+          "String": ""
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "NavigationModifier": {
+      "Name": "NavigationModifier",
+      "Tags": [],
+      "Superclass": "Instance",
+      "Properties": {
+        "ClearanceScale": {
+          "Name": "ClearanceScale",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Float32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Label": {
+          "Name": "Label",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Mode": {
+          "Name": "Mode",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Enum": "NavigationModifierMode"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "ClearanceScale": {
+          "Float32": 0.0
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Label": {
+          "String": ""
+        },
+        "Mode": {
+          "Enum": 0
         },
         "Sandboxed": {
           "Bool": false
@@ -55034,35 +55593,50 @@
         }
       }
     },
-    "NavigationModifier": {
-      "Name": "NavigationModifier",
-      "Tags": [],
+    "NavigationPathFollower": {
+      "Name": "NavigationPathFollower",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated"
+      ],
       "Superclass": "Instance",
-      "Properties": {},
+      "Properties": {
+        "AutoGenerateNavigation": {
+          "Name": "AutoGenerateNavigation",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Status": {
+          "Name": "Status",
+          "Scriptability": "Read",
+          "DataType": {
+            "Enum": "NavigationPathFollowerStatus"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        }
+      },
       "DefaultProperties": {
         "Archivable": {
           "Bool": true
         },
-        "Attributes": {
-          "Attributes": {}
-        },
-        "Capabilities": {
-          "SecurityCapabilities": 0
-        },
         "HistoryId": {
           "UniqueId": "00000000000000000000000000000000"
-        },
-        "Sandboxed": {
-          "Bool": false
-        },
-        "SerializedOverrides": {
-          "BinaryString": ""
-        },
-        "SourceAssetId": {
-          "Int64": -1
-        },
-        "Tags": {
-          "Tags": []
         },
         "UniqueId": {
           "UniqueId": "00000000000000000000000000000000"
@@ -61274,7 +61848,9 @@
     },
     "PhysicsActivitySensor": {
       "Name": "PhysicsActivitySensor",
-      "Tags": [],
+      "Tags": [
+        "NotBrowsable"
+      ],
       "Superclass": "SensorBase",
       "Properties": {
         "Active": {
@@ -61732,6 +62308,19 @@
         "AreWorldCoordsShown": {
           "Name": "AreWorldCoordsShown",
           "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "CollisionGeomColorByMemory": {
+          "Name": "CollisionGeomColorByMemory",
+          "Scriptability": "None",
           "DataType": {
             "Value": "Bool"
           },
@@ -64020,6 +64609,96 @@
         }
       }
     },
+    "PlayerRole": {
+      "Name": "PlayerRole",
+      "Tags": [
+        "NotBrowsable"
+      ],
+      "Superclass": "Instance",
+      "Properties": {
+        "Color": {
+          "Name": "Color",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Color3"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Priority": {
+          "Name": "Priority",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "Text": {
+          "Name": "Text",
+          "Scriptability": "ReadWrite",
+          "DataType": {
+            "Value": "String"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        }
+      },
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "Attributes": {
+          "Attributes": {}
+        },
+        "Capabilities": {
+          "SecurityCapabilities": 0
+        },
+        "Color": {
+          "Color3": [
+            0.22352943,
+            0.23137257,
+            0.2392157
+          ]
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "Priority": {
+          "Int32": 0
+        },
+        "Sandboxed": {
+          "Bool": false
+        },
+        "SerializedOverrides": {
+          "BinaryString": ""
+        },
+        "SourceAssetId": {
+          "Int64": -1
+        },
+        "Tags": {
+          "Tags": []
+        },
+        "Text": {
+          "String": ""
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
     "PlayerScripts": {
       "Name": "PlayerScripts",
       "Tags": [
@@ -65136,6 +65815,27 @@
     },
     "PluginPolicyService": {
       "Name": "PluginPolicyService",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated",
+        "Service"
+      ],
+      "Superclass": "Instance",
+      "Properties": {},
+      "DefaultProperties": {
+        "Archivable": {
+          "Bool": true
+        },
+        "HistoryId": {
+          "UniqueId": "00000000000000000000000000000000"
+        },
+        "UniqueId": {
+          "UniqueId": "00000000000000000000000000000000"
+        }
+      }
+    },
+    "PluginService": {
+      "Name": "PluginService",
       "Tags": [
         "NotCreatable",
         "NotReplicated",
@@ -66613,6 +67313,22 @@
           "Scriptability": "Read",
           "DataType": {
             "Value": "String"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "IsFinalDelivery": {
+          "Name": "IsFinalDelivery",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "Bool"
           },
           "Tags": [
             "NotReplicated",
@@ -78251,13 +78967,11 @@
         },
         "VirtualCursorMode": {
           "Name": "VirtualCursorMode",
-          "Scriptability": "None",
+          "Scriptability": "ReadWrite",
           "DataType": {
             "Enum": "VirtualCursorMode"
           },
-          "Tags": [
-            "NotScriptable"
-          ],
+          "Tags": [],
           "Kind": {
             "Canonical": {
               "Serialization": "Serializes"
@@ -79815,6 +80529,19 @@
             }
           }
         },
+        "Allow Local Plugins To Create Assets": {
+          "Name": "Allow Local Plugins To Create Assets",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
         "Always Save Script Changes": {
           "Name": "Always Save Script Changes",
           "Scriptability": "ReadWrite",
@@ -80229,6 +80956,34 @@
             }
           }
         },
+        "CameraLogarithmicZoom": {
+          "Name": "CameraLogarithmicZoom",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "CameraMode": {
+          "Name": "CameraMode",
+          "Scriptability": "None",
+          "DataType": {
+            "Enum": "StudioCameraMode"
+          },
+          "Tags": [
+            "NotReplicated"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "CameraMouseMultiplier": {
           "Name": "CameraMouseMultiplier",
           "Scriptability": "None",
@@ -80312,6 +81067,19 @@
           "Scriptability": "None",
           "DataType": {
             "Value": "Bool"
+          },
+          "Tags": [],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "Serializes"
+            }
+          }
+        },
+        "CameraZoomStep": {
+          "Name": "CameraZoomStep",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "Float32"
           },
           "Tags": [],
           "Kind": {
@@ -86045,6 +86813,23 @@
             }
           }
         },
+        "TerrainDelta": {
+          "Name": "TerrainDelta",
+          "Scriptability": "None",
+          "DataType": {
+            "Value": "BinaryString"
+          },
+          "Tags": [
+            "Hidden",
+            "NotReplicated",
+            "NotScriptable"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "VoxelGridAssetContentMap": {
           "Name": "VoxelGridAssetContentMap",
           "Scriptability": "None",
@@ -87117,6 +87902,16 @@
         }
       }
     },
+    "TestDiscovery": {
+      "Name": "TestDiscovery",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated"
+      ],
+      "Superclass": "Object",
+      "Properties": {},
+      "DefaultProperties": {}
+    },
     "TestExecutionContext": {
       "Name": "TestExecutionContext",
       "Tags": [
@@ -87357,6 +88152,16 @@
       },
       "DefaultProperties": {}
     },
+    "TestRunRequest": {
+      "Name": "TestRunRequest",
+      "Tags": [
+        "NotCreatable",
+        "NotReplicated"
+      ],
+      "Superclass": "Object",
+      "Properties": {},
+      "DefaultProperties": {}
+    },
     "TestRunResult": {
       "Name": "TestRunResult",
       "Tags": [
@@ -87365,6 +88170,22 @@
       ],
       "Superclass": "Object",
       "Properties": {
+        "Cancelled": {
+          "Name": "Cancelled",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "Duration": {
           "Name": "Duration",
           "Scriptability": "Read",
@@ -87461,8 +88282,40 @@
             }
           }
         },
+        "TimedOut": {
+          "Name": "TimedOut",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
         "Total": {
           "Name": "Total",
+          "Scriptability": "Read",
+          "DataType": {
+            "Value": "Int32"
+          },
+          "Tags": [
+            "NotReplicated",
+            "ReadOnly"
+          ],
+          "Kind": {
+            "Canonical": {
+              "Serialization": "DoesNotSerialize"
+            }
+          }
+        },
+        "Unsupported": {
+          "Name": "Unsupported",
           "Scriptability": "Read",
           "DataType": {
             "Value": "Int32"
@@ -105806,6 +106659,14 @@
         "Waist": 8
       }
     },
+    "AccountLinkAvailability": {
+      "name": "AccountLinkAvailability",
+      "items": {
+        "Available": 0,
+        "DeviceIneligible": 1,
+        "PlayerIneligible": 2
+      }
+    },
     "ActionOnAutoResumeSync": {
       "name": "ActionOnAutoResumeSync",
       "items": {
@@ -107436,6 +108297,24 @@
       "items": {
         "Connected": 0,
         "Disconnected": 1
+      }
+    },
+    "ContentExportFormat": {
+      "name": "ContentExportFormat",
+      "items": {
+        "Gltf": 0,
+        "Obj": 1
+      }
+    },
+    "ContentExportIssue": {
+      "name": "ContentExportIssue",
+      "items": {
+        "BonesCollapsed": 3,
+        "GeometryUnavailable": 1,
+        "InvalidSkinningData": 5,
+        "PermissionNotGranted": 0,
+        "SkinningUnavailable": 4,
+        "TextureUnavailable": 2
       }
     },
     "ContentSourceType": {
@@ -109660,6 +110539,17 @@
         "Severe": 2
       }
     },
+    "MergeConflictType": {
+      "name": "MergeConflictType",
+      "items": {
+        "Cycle": 2,
+        "DanglingParent": 3,
+        "DanglingReference": 4,
+        "DivergedProperty": 0,
+        "PropertyConsistency": 5,
+        "RemovedModifiedInstance": 1
+      }
+    },
     "MergeResolution": {
       "name": "MergeResolution",
       "items": {
@@ -109674,7 +110564,8 @@
       "items": {
         "Loading": 1,
         "Merging": 2,
-        "None": 0
+        "None": 0,
+        "Recovering": 3
       }
     },
     "MeshAttribute": {
@@ -109864,6 +110755,42 @@
         "EnemyOcclusion": 1,
         "NoOcclusion": 0,
         "OccludeAll": 2
+      }
+    },
+    "NavigationGenerationScope": {
+      "name": "NavigationGenerationScope",
+      "items": {
+        "Agent": 2,
+        "All": 0,
+        "Include": 1
+      }
+    },
+    "NavigationModifierMode": {
+      "name": "NavigationModifierMode",
+      "items": {
+        "Excluded": 2,
+        "Ignored": 1,
+        "Obstacle": 0
+      }
+    },
+    "NavigationPathFollowerStatus": {
+      "name": "NavigationPathFollowerStatus",
+      "items": {
+        "Arrived": 4,
+        "Failed": 5,
+        "Ready": 0,
+        "TraversingLink": 3,
+        "TraversingPath": 2,
+        "Waiting": 1
+      }
+    },
+    "NavigationPathStatus": {
+      "name": "NavigationPathStatus",
+      "items": {
+        "Canceled": 3,
+        "Complete": 0,
+        "InvalidStart": 2,
+        "Partial": 1
       }
     },
     "NegateOperationHiddenHistory": {
@@ -110439,6 +111366,17 @@
       "items": {
         "Orthographic": 1,
         "Perspective": 0
+      }
+    },
+    "PromptAccountLinkResult": {
+      "name": "PromptAccountLinkResult",
+      "items": {
+        "DeviceIneligible": 2,
+        "ExperienceIneligible": 4,
+        "ExternalFlowStarted": 0,
+        "Failed": 5,
+        "InExperienceFlowClosed": 1,
+        "PlayerIneligible": 3
       }
     },
     "PromptCreateAssetResult": {
@@ -111321,6 +112259,16 @@
         "RelativeYY": 2
       }
     },
+    "SlimEligibilityProblemType": {
+      "name": "SlimEligibilityProblemType",
+      "items": {
+        "AncestorIsSlimEnabled": 4,
+        "CsgMissingAssetId": 3,
+        "HasHumanoid": 2,
+        "PartNotAnchored": 1,
+        "Unknown": 0
+      }
+    },
     "SlimTintMode": {
       "name": "SlimTintMode",
       "items": {
@@ -111485,6 +112433,14 @@
         "SelectAll": 2,
         "Undo": 0,
         "ZoomExtents": 6
+      }
+    },
+    "StudioCameraMode": {
+      "name": "StudioCameraMode",
+      "items": {
+        "Adaptive": 0,
+        "FirstPerson": 1,
+        "Orbit": 2
       }
     },
     "StudioCaptureBufferStatus": {
@@ -111826,6 +112782,14 @@
         "Up": 2
       }
     },
+    "SyncConflictResolution": {
+      "name": "SyncConflictResolution",
+      "items": {
+        "Abort": 0,
+        "KeepDisk": 2,
+        "KeepStudio": 1
+      }
+    },
     "SystemThemeValue": {
       "name": "SystemThemeValue",
       "items": {
@@ -111991,10 +112955,12 @@
     "TestCaseStatus": {
       "name": "TestCaseStatus",
       "items": {
+        "Cancelled": 4,
         "Fail": 1,
         "Pass": 0,
         "Skipped": 3,
-        "TimedOut": 2
+        "TimedOut": 2,
+        "Unsupported": 5
       }
     },
     "TestRunStatus": {
@@ -112053,6 +113019,7 @@
     "TextInputType": {
       "name": "TextInputType",
       "items": {
+        "AlphanumericCode": 11,
         "Default": 0,
         "Email": 3,
         "NewPassword": 9,
