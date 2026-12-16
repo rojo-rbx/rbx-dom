@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 7.0.1 (2026-12-15)
+* Updated to `rbx_types` v3.2.0, which is required to read reflection databases that include `AssetContentMap` properties.
+
 ## 7.0.0 (2026-07-01)
 * Made `ReflectionDatabase` zero-copy. This involved removing `Cow`. ([#528])
 * Added support for one-to-many property migrations and added migrations for `UICorner.CornerRadius`. ([#612])
