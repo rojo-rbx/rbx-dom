@@ -1,6 +1,7 @@
 # rbx_dom_weak Changelog
 
-## Unreleased
+## 4.3.0 (2026-12-15)
+* Updated to `rbx_types` v3.2.0, which adds support for `AssetContentMap` and helper methods for `Faces` and `Axes`. See the changelog of `rbx_types` for more information.
 
 ## 4.2.0 (2026-07-01)
 * Add `WeakDom::full_path_of` like Roblox's Instance:GetFullName() ([#580])
