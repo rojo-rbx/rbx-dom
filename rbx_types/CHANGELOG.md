@@ -1,10 +1,12 @@
 # rbx_types Changelog
 
-## Unreleased
+# 3.2.0 (2026-12-15)
 * Implement support for the `AssetContentMap` type. ([#610])
 * Added `Faces::union`, `Faces::difference`, `Axes::union`, and `Axes::difference` to facilitate actually using the types. ([#676])
 * Added helper functions to `Faces` and `Axes` to quickly check whether a given field is enabled. ([#676])
+* Fixed `CFrame` basic rotation IDs being assigned to rotation matrices that are only approximately axis-aligned, which altered their values when serialized. ([#601])
 
+[#601]: https://github.com/rojo-rbx/rbx-dom/pull/601
 [#610]: https://github.com/rojo-rbx/rbx-dom/issues/610
 [#676]: https://github.com/rojo-rbx/rbx-dom/issues/676
 
