@@ -71,7 +71,7 @@ Integers are assumed to be little endian and 2's complement unless otherwise spe
 The data contained in a chunk may be compressed. The term "chunk data" refers to the decompressed contents.
 
 ## File Structure
-Binary model files consist of a short header, followed by a series of chunks. Each chunk has the same framing, enabling consumers to partialy decode a file.
+Binary model files consist of a short header, followed by a series of chunks. Each chunk has the same framing, enabling consumers to partially decode a file.
 
 1. File Header
 2. Chunks
@@ -802,7 +802,7 @@ An empty `AssetContentMap` is stored as `02 00 00 00 00 00 00 00 00`.
 ## Data Storage Notes
 
 ### Integer Transformations
-Some integers may be subject to a transformation to make them more compressable.
+Some integers may be subject to a transformation to make them more compressible.
 
 To transform an integer: if `x` greater than or equal to zero, transform it with `2 * x`. Otherwise, use `2 * |x| - 1`. In most compilers this is equivalent to `(x << 1) ^ (x >> 31)` for 32-bit integers. For 64-bit integers, the same format is used but with `63` instead of `31`.
 
