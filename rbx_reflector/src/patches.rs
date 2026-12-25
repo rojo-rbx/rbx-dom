@@ -6,8 +6,8 @@ use std::{
 
 use anyhow::{anyhow, bail, Context};
 use rbx_reflection::{
-    DataType, PropertyDescriptor, PropertyKind, PropertyMigration, PropertySerialization,
-    ReflectionDatabase, Scriptability,
+    ClassDescriptor, DataType, PropertyDescriptor, PropertyKind, PropertyMigration,
+    PropertySerialization, ReflectionDatabase, Scriptability,
 };
 use rbx_types::Variant;
 use serde::Deserialize;
@@ -247,7 +247,8 @@ impl<'a> Patches<'a> {
     }
 
     /// Validates that all migrations in this `Patches` point to valid
-    /// properties.
+    /// properties. A valid migration target exists in the database and
+    /// serializes.
     ///
     /// This could be done in `apply_pre_default` but it runs into issues with
     /// the borrow checker, so it is easier done after mutating the database
@@ -270,8 +271,11 @@ impl<'a> Patches<'a> {
                 match new_serialization {
                     Serialization::Migrate(migration) => {
                         for new_name in migration.new_property_names() {
-                            if !class.properties.contains_key(*new_name) {
+                            let Some(new_property) = class.properties.get(*new_name) else {
                                 bail!("Property {class_name}.{new_name} referenced in Migration for {class_name}.{prop_name} does not exist in database")
+                            };
+                            if !property_serializes(class, new_property) {
+                                bail!("Property {class_name}.{new_name} referenced in Migration for {class_name}.{prop_name} does not serialize")
                             }
                         }
                     }
@@ -281,6 +285,26 @@ impl<'a> Patches<'a> {
         }
 
         Ok(())
+    }
+}
+
+/// Returns whether the provided property of `class` serializes, either as
+/// itself or as another property.
+///
+/// This mirrors how rbx_binary finds the serialized form of a property:
+/// aliases defer to their canonical property, and a canonical property
+/// serializes unless it is marked `DoesNotSerialize`.
+fn property_serializes(class: &ClassDescriptor, property: &PropertyDescriptor) -> bool {
+    let canonical = match &property.kind {
+        PropertyKind::Alias { alias_for } => class.properties.get(alias_for),
+        _ => Some(property),
+    };
+
+    match canonical.map(|canonical| &canonical.kind) {
+        Some(PropertyKind::Canonical { serialization }) => {
+            !matches!(serialization, PropertySerialization::DoesNotSerialize)
+        }
+        _ => false,
     }
 }
 
@@ -384,5 +408,125 @@ impl<'db, 'a> From<&'db Serialization<'a>> for PropertySerialization<'db> {
             }
             Serialization::Migrate(migration) => PropertySerialization::Migrate(migration.clone()),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use rbx_types::VariantType;
+
+    use super::*;
+
+    const MIGRATE_OLD_TO_NEW: &str = r#"
+Change:
+  Class:
+    Old:
+      Serialization:
+        Type: Migrate
+        To: New
+        Migration: ContentIdToContent
+"#;
+
+    fn canonical(serialization: PropertySerialization<'static>) -> PropertyKind<'static> {
+        PropertyKind::Canonical { serialization }
+    }
+
+    /// Applies a patch that migrates `Class.Old` to `Class.New` to a database
+    /// where `Class` has an `Old` property and the provided properties, then
+    /// validates the patch's migrations.
+    fn validate_migration(
+        properties: Vec<(&'static str, PropertyKind<'static>)>,
+    ) -> anyhow::Result<()> {
+        let sources = PatchSources {
+            files: vec![PatchSource {
+                path: PathBuf::from("test.yml"),
+                contents: MIGRATE_OLD_TO_NEW.to_owned(),
+            }],
+        };
+        let patches = sources.parse()?;
+
+        let mut class = ClassDescriptor::new("Class");
+        class.properties.insert(
+            "Old",
+            PropertyDescriptor::new("Old", DataType::Value(VariantType::ContentId)),
+        );
+        for (name, kind) in properties {
+            let mut property = PropertyDescriptor::new(name, DataType::Value(VariantType::Content));
+            property.kind = kind;
+
+            class.properties.insert(name, property);
+        }
+
+        let mut database = ReflectionDatabase::new();
+        database.classes.insert("Class", class);
+
+        patches.apply_pre_default(&mut database)?;
+        patches.validate_migrations(&database)
+    }
+
+    #[test]
+    fn migration_target_serializes() {
+        validate_migration(vec![("New", canonical(PropertySerialization::Serializes))])
+            .expect("migrations to properties that serialize should be valid");
+    }
+
+    #[test]
+    fn migration_target_serializes_as() {
+        validate_migration(vec![
+            (
+                "New",
+                canonical(PropertySerialization::SerializesAs("NewSerialized")),
+            ),
+            ("NewSerialized", PropertyKind::Alias { alias_for: "New" }),
+        ])
+        .expect("migrations to properties that serialize as another property should be valid");
+    }
+
+    #[test]
+    fn migration_target_aliases_property_that_serializes() {
+        validate_migration(vec![
+            ("New", PropertyKind::Alias { alias_for: "Newer" }),
+            ("Newer", canonical(PropertySerialization::Serializes)),
+        ])
+        .expect("migrations to aliases of properties that serialize should be valid");
+    }
+
+    #[test]
+    fn migration_target_does_not_serialize() {
+        let error = validate_migration(vec![(
+            "New",
+            canonical(PropertySerialization::DoesNotSerialize),
+        )])
+        .expect_err("migrations to properties that do not serialize should be invalid");
+
+        assert_eq!(
+            error.to_string(),
+            "Property Class.New referenced in Migration for Class.Old does not serialize"
+        );
+    }
+
+    #[test]
+    fn migration_target_aliases_property_that_does_not_serialize() {
+        let error = validate_migration(vec![
+            ("New", PropertyKind::Alias { alias_for: "Newer" }),
+            ("Newer", canonical(PropertySerialization::DoesNotSerialize)),
+        ])
+        .expect_err("migrations to aliases of properties that do not serialize should be invalid");
+
+        assert_eq!(
+            error.to_string(),
+            "Property Class.New referenced in Migration for Class.Old does not serialize"
+        );
+    }
+
+    #[test]
+    fn migration_target_does_not_exist() {
+        let error = validate_migration(Vec::new())
+            .expect_err("migrations to properties that do not exist should be invalid");
+
+        assert_eq!(
+            error.to_string(),
+            "Property Class.New referenced in Migration for Class.Old does not exist in database"
+        );
     }
 }
