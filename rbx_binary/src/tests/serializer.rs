@@ -40,6 +40,71 @@ fn partially_present() {
     insta::assert_yaml_snapshot!(decoded);
 }
 
+#[test]
+fn missing_properties_use_class_defaults_before_type_fallbacks() {
+    use rbx_dom_weak::{types::NetAssetRef, Ustr};
+
+    let database = rbx_reflection_database::get().unwrap();
+    let class = &database.classes["Part"];
+    let mut populated = InstanceBuilder::new("Part").with_name("Populated");
+    let properties = [
+        ("Size", Variant::Vector3(Vector3::new(6.0, 7.0, 8.0))),
+        ("CanCollide", Variant::Bool(false)),
+        (
+            "CustomVector",
+            Variant::Vector3(Vector3::new(1.0, 2.0, 3.0)),
+        ),
+        ("CustomBool", Variant::Bool(true)),
+    ];
+    for (name, value) in &properties {
+        populated = populated.with_property(*name, value.clone());
+    }
+
+    // Exercise missing values on both sides of the first explicit value.
+    let tree = WeakDom::new(InstanceBuilder::new("Folder").with_children([
+        InstanceBuilder::new("Part").with_name("Missing"),
+        populated.with_property("CustomAsset", NetAssetRef::new(vec![1, 2, 3])),
+        InstanceBuilder::new("Part").with_name("Trailing"),
+    ]));
+    let mut buffer = Vec::new();
+    to_writer(&mut buffer, &tree, tree.root().children()).unwrap();
+    let decoded = crate::from_reader(buffer.as_slice()).unwrap();
+
+    assert_eq!(decoded.root().children().len(), 3);
+    // An unknown NetAssetRef property decodes as SharedString because both
+    // share a binary type and there is no reflection descriptor to distinguish them.
+    for &id in decoded.root().children() {
+        let part = decoded.get_by_ref(id).unwrap();
+        if part.name == "Populated" {
+            assert_eq!(
+                part.properties[&Ustr::from("CustomAsset")],
+                Variant::SharedString(SharedString::new(vec![1, 2, 3]))
+            );
+            for (name, value) in &properties {
+                assert_eq!(&part.properties[&Ustr::from(*name)], value, "{name}");
+            }
+        } else {
+            assert!(part.name == "Missing" || part.name == "Trailing");
+            assert_eq!(
+                part.properties[&Ustr::from("CustomAsset")],
+                Variant::SharedString(SharedString::new(Vec::new()))
+            );
+            for name in ["Size", "CanCollide"] {
+                let expected = database.find_default_property(class, name).unwrap();
+                assert_eq!(&part.properties[&Ustr::from(name)], expected, "{name}");
+            }
+            assert_eq!(
+                part.properties[&Ustr::from("CustomBool")],
+                Variant::Bool(false)
+            );
+            assert_eq!(
+                part.properties[&Ustr::from("CustomVector")],
+                Variant::Vector3(Vector3::new(0.0, 0.0, 0.0))
+            );
+        }
+    }
+}
+
 /// Ensures that unknown properties get serialized on instances.
 #[test]
 fn unknown_property() {
