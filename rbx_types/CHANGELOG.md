@@ -1,5 +1,10 @@
 # rbx_types Changelog
 
+## Unreleased
+* Fixed `UniqueId::now` and `EPOCH` using an epoch of 1919-01-01 instead of 2021-01-01. ([#683])
+
+[#683]: https://github.com/rojo-rbx/rbx-dom/pull/683
+
 # 3.2.0 (2026-12-15)
 * Implement support for the `AssetContentMap` type. ([#610])
 * Added `Faces::union`, `Faces::difference`, `Axes::union`, and `Axes::difference` to facilitate actually using the types. ([#676])
