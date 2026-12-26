@@ -1,7 +1,7 @@
 use std::collections::VecDeque;
 
 use ahash::{AHashMap, AHashSet};
-use rbx_types::{Ref, UniqueId, Variant};
+use rbx_types::{Content, Ref, UniqueId, Variant};
 use ustr::ustr;
 
 use crate::instance::{Instance, InstanceBuilder};
@@ -388,7 +388,8 @@ impl WeakDom {
     /// After the operation, the root of the cloned subtree has no parent.
     ///
     /// Any Ref properties that point to instances contained in the subtree are
-    /// rewritten to point to the cloned instances.
+    /// rewritten to point to the cloned instances. Content properties that
+    /// point to an instance are treated the same way.
     pub fn clone_within(&mut self, referent: Ref) -> Ref {
         let mut ctx = CloneContext::default();
         let root_builder = ctx.clone_ref_as_builder(self, referent);
@@ -415,6 +416,10 @@ impl WeakDom {
     /// This means that if you call this method on multiple different instances, Ref
     /// properties will not necessarily be preserved in the destination dom. If you're
     /// cloning multiple instances, prefer `clone_multiple_into_external` instead!
+    ///
+    /// Content properties that point to an instance are treated the same way as Ref
+    /// properties, except that they are rewritten to be `Content::none()` if they
+    /// would be invalid in `dest`.
     pub fn clone_into_external(&self, referent: Ref, dest: &mut WeakDom) -> Ref {
         let mut ctx = CloneContext::default();
         let root_builder = ctx.clone_ref_as_builder(self, referent);
@@ -534,7 +539,8 @@ struct CloneContext {
 
 impl CloneContext {
     /// On any instances cloned during the operation, rewrite any Ref properties that
-    /// point to instances that were also cloned.
+    /// point to instances that were also cloned. Content properties that point to
+    /// an instance are rewritten in the same way.
     fn rewrite_refs(self, dest: &mut WeakDom) {
         let mut existing_dest_refs = AHashSet::new();
 
@@ -547,6 +553,12 @@ impl CloneContext {
                 if let Variant::Ref(value) = prop_value {
                     if dest.instances.contains_key(value) {
                         existing_dest_refs.insert(*value);
+                    }
+                } else if let Variant::Content(content) = prop_value {
+                    if let Some(value) = content.as_object() {
+                        if dest.instances.contains_key(&value) {
+                            existing_dest_refs.insert(value);
+                        }
                     }
                 }
             }
@@ -567,6 +579,16 @@ impl CloneContext {
                         // If the ref points to an instance that does not exist
                         // in the destination WeakDom, rewrite it as none
                         *prop_value = Variant::Ref(Ref::none())
+                    }
+                } else if let Variant::Content(content) = prop_value {
+                    // Content that points to an instance follows the same
+                    // rules as a ref
+                    if let Some(original_ref) = content.as_object() {
+                        if let Some(new_ref) = self.ref_rewrites.get(&original_ref) {
+                            *content = Content::from_referent(*new_ref);
+                        } else if !existing_dest_refs.contains(&original_ref) {
+                            *content = Content::none();
+                        }
                     }
                 }
             }
@@ -772,6 +794,110 @@ mod test {
         // This snapshot should contain Child1 and Child2, with Child1's and Child2's ref
         // properties rewritten to point to the newly cloned instances
         insta::assert_yaml_snapshot!(viewer.view(&other_dom));
+    }
+
+    #[test]
+    fn clone_within_content() {
+        let mut child1 = InstanceBuilder::new("Part").with_name("Child1");
+        let child1_ref = child1.referent;
+        let mut child2 = InstanceBuilder::new("Part").with_name("Child2");
+        let child2_ref = child2.referent;
+
+        let mut dom = {
+            let root = InstanceBuilder::new("Folder").with_name("Root");
+
+            child1 = child1.with_property("ContentProp", Content::from_referent(root.referent));
+            child2 = child2.with_property("ContentProp", Content::from_referent(child1.referent));
+
+            WeakDom::new(root.with_child(child1.with_child(child2)))
+        };
+
+        let cloned_child1_ref = dom.clone_within(child1_ref);
+        let cloned_child1 = dom.get_by_ref(cloned_child1_ref).unwrap();
+        let cloned_child2 = dom.get_by_ref(cloned_child1.children()[0]).unwrap();
+
+        // Child1's content property points outside the cloned subtree, so the
+        // clone should still point to the root Folder.
+        assert_eq!(
+            cloned_child1.properties.get(&ustr("ContentProp")),
+            Some(&Variant::Content(Content::from_referent(dom.root_ref())))
+        );
+
+        // Child2's content property points to Child1, so the clone should
+        // point to the cloned Child1.
+        assert_eq!(
+            cloned_child2.properties.get(&ustr("ContentProp")),
+            Some(&Variant::Content(Content::from_referent(cloned_child1_ref)))
+        );
+
+        // The original Child2 should be left alone.
+        assert_eq!(
+            dom.get_by_ref(child2_ref)
+                .unwrap()
+                .properties
+                .get(&ustr("ContentProp")),
+            Some(&Variant::Content(Content::from_referent(child1_ref)))
+        );
+    }
+
+    #[test]
+    fn clone_into_external_content() {
+        let dom = {
+            let mut child1 = InstanceBuilder::new("Part").with_name("Child1");
+            let mut child2 = InstanceBuilder::new("Part").with_name("Child2");
+            let mut child3 = InstanceBuilder::new("Part").with_name("Child3");
+            let mut child4 = InstanceBuilder::new("Part").with_name("Child4");
+
+            child1 = child1.with_property("ContentProp", Content::from_referent(child2.referent));
+            child2 = child2.with_property("ContentProp", Content::from_referent(child1.referent));
+            child3 = child3.with_property("ContentProp", Content::from_referent(Ref::new()));
+            child4 = child4.with_property("ContentProp", Content::from_uri("rbxassetid://1"));
+
+            WeakDom::new(
+                InstanceBuilder::new("Folder")
+                    .with_name("Root")
+                    .with_children([child1, child2, child3, child4]),
+            )
+        };
+
+        let mut other_dom = WeakDom::new(InstanceBuilder::new("DataModel"));
+        let cloned_root = dom.clone_into_external(dom.root_ref, &mut other_dom);
+
+        let cloned_children = other_dom.get_by_ref(cloned_root).unwrap().children();
+        let content_of = |referent: Ref| {
+            other_dom
+                .get_by_ref(referent)
+                .unwrap()
+                .properties
+                .get(&ustr("ContentProp"))
+        };
+
+        // Child1 and Child2 point to each other, so their clones should too.
+        assert_eq!(
+            content_of(cloned_children[0]),
+            Some(&Variant::Content(Content::from_referent(
+                cloned_children[1]
+            )))
+        );
+        assert_eq!(
+            content_of(cloned_children[1]),
+            Some(&Variant::Content(Content::from_referent(
+                cloned_children[0]
+            )))
+        );
+
+        // Child3 points to an instance that does not exist in the other dom,
+        // so its clone should point to nothing.
+        assert_eq!(
+            content_of(cloned_children[2]),
+            Some(&Variant::Content(Content::none()))
+        );
+
+        // Child4 does not point to an instance, so its clone should be the same.
+        assert_eq!(
+            content_of(cloned_children[3]),
+            Some(&Variant::Content(Content::from_uri("rbxassetid://1")))
+        );
     }
 
     #[test]

@@ -1,5 +1,8 @@
 # rbx_dom_weak Changelog
 
+## Unreleased
+* Fixed `WeakDom::clone_within`, `WeakDom::clone_into_external`, and `WeakDom::clone_multiple_into_external` not rewriting `Content` properties that point to an instance. They are now rewritten the same way as `Ref` properties.
+
 ## 4.3.0 (2026-12-15)
 * Updated to `rbx_types` v3.2.0, which adds support for `AssetContentMap` and helper methods for `Faces` and `Axes`. See the changelog of `rbx_types` for more information.
 
