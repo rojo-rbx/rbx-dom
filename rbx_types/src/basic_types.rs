@@ -454,12 +454,13 @@ impl Color3uint8 {
     }
 }
 
+/// Clamps each channel to [0, 1] and rounds down after scaling by 255.
 impl From<Color3> for Color3uint8 {
     fn from(value: Color3) -> Self {
         Self {
-            r: (value.r.clamp(0.0, 1.0) * 255.0).round() as u8,
-            g: (value.g.clamp(0.0, 1.0) * 255.0).round() as u8,
-            b: (value.b.clamp(0.0, 1.0) * 255.0).round() as u8,
+            r: (value.r.clamp(0.0, 1.0) * 255.0).floor() as u8,
+            g: (value.g.clamp(0.0, 1.0) * 255.0).floor() as u8,
+            b: (value.b.clamp(0.0, 1.0) * 255.0).floor() as u8,
         }
     }
 }
@@ -693,6 +694,25 @@ serde_tuple! {
     Region3int16(min: Vector3int16, max: Vector3int16),
 
     Matrix3(x: Vector3, y: Vector3, z: Vector3),
+}
+
+#[cfg(test)]
+mod color_tests {
+    use super::{Color3, Color3uint8};
+
+    #[test]
+    fn color3uint8_floors_fractional_channels() {
+        let color = Color3::new(0.5, 127.9 / 255.0, 128.0 / 255.0);
+        assert_eq!(Color3uint8::from(color), Color3uint8::new(127, 127, 128));
+    }
+
+    #[test]
+    fn color3uint8_round_trips_every_channel_value() {
+        for channel in 0..=u8::MAX {
+            let original = Color3uint8::new(channel, channel, channel);
+            assert_eq!(Color3uint8::from(Color3::from(original)), original);
+        }
+    }
 }
 
 #[cfg(all(test, feature = "serde"))]
