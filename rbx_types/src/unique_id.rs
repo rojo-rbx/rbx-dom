@@ -17,7 +17,7 @@ const EPOCH_AS_UNIX: u64 = 1_609_459_200;
 
 lazy_static! {
     /// A `SystemTime` representing the `UniqueId` epoch.
-    pub static ref EPOCH: SystemTime = UNIX_EPOCH - Duration::from_secs(EPOCH_AS_UNIX);
+    pub static ref EPOCH: SystemTime = UNIX_EPOCH + Duration::from_secs(EPOCH_AS_UNIX);
 }
 
 /// Represents an error that can occur when constructing a new `UniqueId`.
@@ -222,9 +222,26 @@ mod serde_impl {
 
 #[cfg(test)]
 mod test {
-    use std::str::FromStr;
+    use std::{str::FromStr, time::UNIX_EPOCH};
 
-    use super::UniqueId;
+    use super::{UniqueId, EPOCH_AS_UNIX};
+
+    #[test]
+    fn now_is_relative_to_2021() {
+        let seconds_since_2021 = || UNIX_EPOCH.elapsed().unwrap().as_secs() - EPOCH_AS_UNIX;
+
+        let before = seconds_since_2021();
+        let time = u64::from(UniqueId::now().unwrap().time());
+        let after = seconds_since_2021();
+
+        assert!(
+            (before..=after).contains(&time),
+            "expected a time between {} and {}, got {}",
+            before,
+            after,
+            time
+        );
+    }
 
     #[test]
     fn display() {
