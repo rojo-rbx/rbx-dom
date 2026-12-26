@@ -480,15 +480,30 @@ The `Enum` type is an unsigned 32-bit integer. It is stored as big endian and is
 **Type ID `0x13`**
 The `Referent` type represents a specific Instance in the file and is stored as an [`Int32`](#int32). After untransforming a `Referent`, a value of `-1` represents the so-called 'null referent'. In a `PROP` chunk, a null referent represents a property with no set value: for example, the default value of `ObjectValue.Value`.
 
-An array of `Referent` values is stored as an array of `Int32` values, and as a result they are subject to [byte interleaving](#byte-interleaving). When reading an array of `Referent` values, they must be read accumulatively. That is to say that the 'actual' value of the `Referent` is the value of the read value plus the preceding one.
+An array of referents stores differences between consecutive referents. The first difference is relative to zero. Each difference is encoded as a big-endian [transformed 32-bit integer](#integer-transformations), then the array is [byte interleaved](#byte-interleaving).
 
-Without accumulation, `Referent` values read from a file may look like this. This is **incorrect**:
+To decode an array of *N* referents:
+
+1. Deinterleave the bytes into *N* four-byte groups and read each group as a big-endian unsigned integer.
+2. Reverse the integer transformation to recover the signed differences.
+3. Starting at zero, add each difference to the running total. Each total is a referent. Reset the total for each array, including between the child and parent arrays in a `PRNT` chunk.
+
+For example, these 24 bytes encode six referents. Each line contains one byte position across all six integers, starting with the most significant byte:
+
+```text
+00 00 00 00 00 00
+00 00 00 00 00 00
+0C 00 00 00 00 00
+A6 02 08 04 06 0A
+```
+
+The first integer is `0x00000CA6`, which decodes to 1619. The six signed differences are:
 
 | Referent 1 | Referent 2 | Referent 3 | Referent 4 | Referent 5 | Referent 6 |
 |:----------:|:----------:|:----------:|:----------:|:----------:|:----------:|
 | 1619       | 1          | 4          | 2          | 3          | 5          |
 
-The **correct** interpretation of this data, with accumulation, is:
+After accumulation, the referents are:
 
 | Referent 1 | Referent 2 | Referent 3 | Referent 4 | Referent 5 | Referent 6 |
 |:----------:|:----------:|:----------:|:----------:|:----------:|:----------:|
