@@ -1506,10 +1506,20 @@ rbx-dom may require changes to fully support this property. Please open an issue
         let parents = chunk.read_referent_array(number_objects as usize)?;
 
         for (id, parent_ref) in subjects.zip(parents) {
+            if !self.instance_key_by_ref.contains_key(&id) {
+                return Err(InnerError::UnknownReferent { referent: id });
+            }
+
             if parent_ref == -1 {
                 self.root_instance_refs.push(id);
             } else {
-                let instance_key = self.instance_key_by_ref[&parent_ref].key;
+                let instance_key = self
+                    .instance_key_by_ref
+                    .get(&parent_ref)
+                    .ok_or(InnerError::UnknownReferent {
+                        referent: parent_ref,
+                    })?
+                    .key;
                 self.instances[instance_key].children.push(id);
             }
         }
@@ -1531,7 +1541,7 @@ rbx-dom may require changes to fully support this property. Please open an issue
     /// Combines together all the decoded information to build and emplace
     /// instances in our tree.
     #[profiling::function]
-    pub(super) fn finish(mut self) -> WeakDom {
+    pub(super) fn finish(mut self) -> Result<WeakDom, InnerError> {
         log::trace!("Constructing tree from deserialized data");
 
         // Track all the instances we need to construct. Order of construction
@@ -1554,7 +1564,13 @@ rbx-dom may require changes to fully support this property. Please open an issue
             // We need to drain the instances Vec in a random order without
             // disturbing the indices. Replace each instance with an impostor!
             // We guarantee this is done once by removing the key from `instance_key_by_ref`.
-            let instance_key = self.instance_key_by_ref.remove(&referent).unwrap().key;
+            // Every referent here was declared, so if the key is missing then we have
+            // already visited this instance through another parent.
+            let instance_key = self
+                .instance_key_by_ref
+                .remove(&referent)
+                .ok_or(InnerError::DuplicateParent { referent })?
+                .key;
             let impostor = Instance {
                 builder: InstanceBuilder::new(empty_ustr),
                 children: Vec::new(),
@@ -1567,6 +1583,6 @@ rbx-dom may require changes to fully support this property. Please open an issue
             }
         }
 
-        self.tree
+        Ok(self.tree)
     }
 }

@@ -181,7 +181,8 @@ pub trait RbxReadExt: Read {
         Ok(self
             .read_interleaved_i32_array(len)?
             .map(move |mut referent| {
-                referent += last;
+                // The sum can only overflow in malformed files
+                referent = referent.wrapping_add(last);
                 last = referent;
                 referent
             }))
