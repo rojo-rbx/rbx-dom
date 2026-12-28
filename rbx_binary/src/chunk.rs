@@ -36,7 +36,7 @@ impl Chunk {
                 .take(header.compressed_len as u64)
                 .read_to_end(&mut compressed_data)?;
 
-            if &compressed_data[0..4] == ZSTD_MAGIC_NUMBER {
+            if compressed_data.starts_with(ZSTD_MAGIC_NUMBER) {
                 log::trace!("ZSTD compression");
                 zstd::bulk::decompress(&compressed_data, header.len as usize)?
             } else {
@@ -46,7 +46,16 @@ impl Chunk {
             }
         };
 
-        assert_eq!(data.len(), header.len as usize);
+        if data.len() != header.len as usize {
+            return Err(io::Error::new(
+                io::ErrorKind::InvalidData,
+                format!(
+                    "Chunk should contain {} bytes, but it contained {}. This chunk may be malformed.",
+                    header.len,
+                    data.len()
+                ),
+            ));
+        }
 
         Ok(Chunk {
             name: header.name,
@@ -175,10 +184,12 @@ fn decode_chunk_header<R: Read>(source: &mut R) -> io::Result<ChunkHeader> {
     let reserved = source.read_le_u32()?;
 
     if reserved != 0 {
-        panic!(
-            "Chunk reserved space was not zero, it was {}. This chunk may be malformed.",
-            reserved
-        );
+        return Err(io::Error::new(
+            io::ErrorKind::InvalidData,
+            format!(
+                "Chunk reserved space was not zero, it was {reserved}. This chunk may be malformed."
+            ),
+        ));
     }
 
     Ok(ChunkHeader {
