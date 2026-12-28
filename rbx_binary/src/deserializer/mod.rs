@@ -93,7 +93,7 @@ impl<'db> Deserializer<'db> {
             }
         }
 
-        Ok(deserializer.finish())
+        Ok(deserializer.finish()?)
     }
 }
 
