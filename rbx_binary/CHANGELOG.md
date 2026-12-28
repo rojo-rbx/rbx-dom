@@ -1,5 +1,8 @@
 # rbx_binary Changelog
 
+# Unreleased
+* Changed deserializer to return an error instead of panicking for files with truncated chunks, nonzero reserved space in a chunk header, or invalid referents in the `PRNT` chunk.
+
 # 3.1.0 (2026-12-15)
 * Implement support for serializing and deserializing the `AssetContentMap` type, used by `Terrain.VoxelGridAssetContentMap` to store Expanded Terrain voxels. ([#610])
 * Upgraded to `rbx_reflection_database` v3.0.2, which aliases the `{X}Override` properties of `AvatarAccessoryRules`, `AvatarAnimationRules`, `AvatarBodyRules`, and `AvatarClothingRules` to their `{X}OverrideStorage` properties. These properties are now serialized under their `{X}OverrideStorage` names, which is how Roblox saves them. ([#679])
