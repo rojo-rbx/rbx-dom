@@ -52,7 +52,7 @@ pub(crate) fn read_attributes<R: Read>(
             VariantType::ColorSequence => {
                 let size = read_u32(&mut value)
                     .map_err(|_| AttributeError::ReadType("ColorSequence length"))?;
-                let mut keypoints = Vec::with_capacity(size as usize);
+                let mut keypoints = Vec::new();
 
                 for _ in 0..size {
                     // `envelope` is always zero and can be ignored.
@@ -93,7 +93,7 @@ pub(crate) fn read_attributes<R: Read>(
                 let size = read_u32(&mut value)
                     .map_err(|_| AttributeError::ReadType("NumberSequence length"))?;
 
-                let mut keypoints = Vec::with_capacity(size as usize);
+                let mut keypoints = Vec::new();
 
                 for _ in 0..size {
                     let envelope = read_f32(&mut value)
@@ -268,9 +268,14 @@ fn read_f64<R: Read>(mut reader: R) -> io::Result<f64> {
 }
 
 fn read_string<R: Read>(mut reader: R) -> io::Result<Vec<u8>> {
-    let size = read_u32(&mut reader)? as usize;
-    let mut characters = vec![0u8; size];
-    reader.read_exact(&mut characters)?;
+    let size = u64::from(read_u32(&mut reader)?);
+
+    // The size comes from the input, so the buffer only grows as data is read.
+    let mut characters = Vec::new();
+    if reader.take(size).read_to_end(&mut characters)? as u64 != size {
+        return Err(io::ErrorKind::UnexpectedEof.into());
+    }
+
     Ok(characters)
 }
 

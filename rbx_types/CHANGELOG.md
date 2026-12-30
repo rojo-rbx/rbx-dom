@@ -1,5 +1,10 @@
 # rbx_types Changelog
 
+# Unreleased
+* `Attributes::from_reader` no longer allocates memory for strings and sequences based on lengths that the input doesn't back up with data. ([#671])
+
+[#671]: https://github.com/rojo-rbx/rbx-dom/issues/671
+
 # 3.2.0 (2026-12-15)
 * Implement support for the `AssetContentMap` type. ([#610])
 * Added `Faces::union`, `Faces::difference`, `Axes::union`, and `Axes::difference` to facilitate actually using the types. ([#676])
